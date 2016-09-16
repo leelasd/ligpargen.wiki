@@ -39,6 +39,8 @@ Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ"
 
 This produces **protein_clean.pdb** and **ligand_wH.pdb** that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
 
+### 1.2 Preparing Ligand for MD simulations
+
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
 
