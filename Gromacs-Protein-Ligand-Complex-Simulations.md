@@ -109,10 +109,37 @@ genrestr -f BNZ.gro -o posre_BNZ.itp -fc 1000 1000 1000
 ```
 Once posre_BNZ.itp is generated add `#include "posre_BNZ.itp"` just above the line `#include "oplsaa.ff/ions.itp"` 
 
-To make sure that temperature is calculated by looking at both protein ligand system together you need to combine them together using following command `make_ndx -f em.gro -o index.ndx`
- 
-### NVT equilibration with Position restraints
+To make sure that temperature is calculated by looking at both protein ligand system together you need to combine them together using following command 
 
+```make_ndx -f em.gro -o index.ndx```
+ 
+### Equilibration and Production Run
+
+1. NVT Equilibration with Position restraints
+2. NPT Equilibration with Position restraints
+3. NPT Production run with no position restraints
+ 
+Run the equilibration and production runs using using the LSF script as shown below.
+
+```bash
+#!/bin/bash
+#BSUB -o .                       ## requests outfile be generated
+#BSUB -a openmpi
+#BSUB -q shared                  ## specify queue to run on, shared = default
+#BSUB -J FAM           ## job-name
+#BSUB -W 24:00                   ## walltime <HH:MM>= 24 hrs
+#BSUB -n 4 
+#BSUB -R "rusage[mem=50000]"     ## memory limit= MB count only (1024MB = 1GB)
+module load Apps/Gromacs/4.6.5
+
+grompp -f nvt.mdp -c em.gro -p topol.top -n index.ndx -o nvt.tpr
+mpirun.lsf mdrun -deffnm nvt
+grompp -f npt.mdp -c nvt.gro -p topol.top -n index.ndx -o npt.tpr
+mpirun.lsf mdrun -deffnm npt
+grompp -f md.mdp -c npt.gro -p topol.top -n index.ndx -o md.tpr
+mpirun.lsf mdrun -deffnm md
+```
+ 
 First NVT quilibration at 300K is done and 
 ### NPT equilibration with Position restraints
 
@@ -120,10 +147,4 @@ This generates position restrainsts to ligand
 Step10# Add position restraints to topol.top file right after posre.itp line
 Step11# make_ndx -f em.gro -o index.ndx
 Merge Protein and BNZ groups for NVT equilibration phase
-Step12# grompp -f nvt.mdp -c em.gro -p topol.top -n index.ndx -o nvt.tpr
-Step13# mdrun -deffnm nvt
-Step14# grompp -f npt.mdp -c nvt.gro -p topol.top -n index.ndx -o npt.tpr
-Step15# mdrun -deffnm npt
-Step16# grompp -f md.mdp -c npt.gro -p topol.top -n index.ndx -o md.tpr
-Step17# mdrun -deffnm md
 
