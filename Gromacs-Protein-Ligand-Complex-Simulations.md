@@ -41,9 +41,9 @@ Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ"
 
 This produces [**protein_clean.pdb**](https://gist.github.com/leelasd/456214ed3b2838eae4066a3865a6f11e) and [**ligand_wH.pdb**](https://gist.github.com/leelasd/2ba1b2a055884d17bdb95b1b179ec1fe) that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
 
-### 1.2 Preparing Ligand for MD simulations
+### 1.3 Preparing Ligand for MD simulations
 
-Upload the ligand_wH.pdb to LigParGen server and for protein-ligand simulation, before uploading make sure that ligand residue name is changed to 1. This is because BOSS, the core of LigParGen server only works for only a certain number of residues. Download the files for Gromacs, i.e [**BNZ.gro**](https://gist.github.com/leelasd/d7d9e982b446a865a496e77aed958cb5) (coordinate file)and [**BNZ.itp**](https://gist.github.com/leelasd/a33809378d2a869520e60cca624f5985) (topology) files. 
+Upload the ligand_wH.pdb to [**LigParGen**](http://traken.chem.yale.edu/ligpargen/) server and for protein-ligand simulation, before uploading make sure that ligand residue name is changed to 1. This is because BOSS, the core of LigParGen server only works for only a certain number of residues. Download the files for Gromacs, i.e [**BNZ.gro**](https://gist.github.com/leelasd/d7d9e982b446a865a496e77aed958cb5) (coordinate file)and [**BNZ.itp**](https://gist.github.com/leelasd/a33809378d2a869520e60cca624f5985) (topology) files. 
 
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
