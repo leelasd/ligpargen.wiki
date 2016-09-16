@@ -97,12 +97,17 @@ Minimize the energy using [em.mdp](https://github.com/leelasd/ligpargen/blob/mas
 
 ```
 grompp -f MDP/em_real.mdp -c complex_box_wSPCE_ions.gro -p topol.top -o em.tpr
+mdrun -v -deffnm em
 ```
 
 Before doing NVT simulations one needs to add position constraints to ligand so that it wont drift away from protein during equilibration, as the systme is heating up. 
 
-Step8# mdrun -v -deffnm em
-Step9# genrestr -f jz4.gro -o posre_jz4.itp -fc 1000 1000 1000
+```
+genrestr -f BNZ.gro -o posre_BNZ.itp -fc 1000 1000 1000
+```
+Once posre_BNZ.itp is generated add `#include "posre_BNZ.itp"` just above the line `#include "oplsaa.ff/ions.itp"` 
+
+
 This generates position restrainsts to ligand
 Step10# Add position restraints to topol.top file right after posre.itp line
 Step11# make_ndx -f em.gro -o index.ndx
