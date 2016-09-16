@@ -4,6 +4,8 @@
 
 Choose the protein of choice with ligand in it. In this example [4W52.pdb](http://www.rcsb.org/pdb/explore.do?structureId=4W52) is used. It is a structure of T4 Lysozyme L99A with Benzene Bound.
 
+![T4 Lysozyme L99A with Benzene](https://github.com/leelasd/ligpargen/blob/master/4W52_image.png)
+
 Since this structure has only one chain, nothing has been done. If there are more than one chain, keep only chain A/B to do MD simulations or FEP simulations further. 
 
 ### 1.2 Cleaning & Preparing Protein for MD simulations
