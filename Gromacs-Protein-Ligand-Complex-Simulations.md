@@ -81,6 +81,9 @@ Fill the cubic box with SPC/E water using the following command
 genbox -cp complex_box.gro -cs spc216.gro -o complex_box_wSPCE.gro -p topol.top
 ```
 
+Next step is to neutralize the system by adding ions, but one needs to get the net charge and add anions/cations accordingly
+
+
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
 
