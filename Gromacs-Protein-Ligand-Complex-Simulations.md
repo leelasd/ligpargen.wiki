@@ -1,4 +1,4 @@
-## Preparing Protein-Ligand System
+## 1. Preparing Protein-Ligand System
 
 ### 1.1 Obtaining Protein 
 
@@ -45,6 +45,7 @@ This produces [**protein_clean.pdb**](https://gist.github.com/leelasd/456214ed3b
 
 Upload the ligand_wH.pdb to [**LigParGen**](http://traken.chem.yale.edu/ligpargen/) server and for protein-ligand simulation, before uploading make sure that ligand residue name is changed to 1. This is because BOSS, the core of LigParGen server only works for only a certain number of residues. Download the files for Gromacs, i.e [**BNZ.gro**](https://gist.github.com/leelasd/d7d9e982b446a865a496e77aed958cb5) (coordinate file)and [**BNZ.itp**](https://gist.github.com/leelasd/a33809378d2a869520e60cca624f5985) (topology) files. 
 
+## 2. Setting up Gromacs simulations
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
 
