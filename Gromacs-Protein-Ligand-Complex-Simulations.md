@@ -81,8 +81,17 @@ Fill the cubic box with SPC/E water using the following command
 genbox -cp complex_box.gro -cs spc216.gro -o complex_box_wSPCE.gro -p topol.top
 ```
 
-Next step is to neutralize the system by adding ions, but one needs to get the net charge and add anions/cations accordingly
+Next step is to neutralize the system by adding ions, but one needs to get the net charge and add anions/cations accordingly. To figure out the net charge, run the command below. You can obtain [ions.mdp](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/ions.mdp) here.
 
+```
+grompp -f MDP/ions.mdp -c complex_box_wSPCE.gro -p topol.top -o ions.tpr
+```
+
+In this case, net charge of system is +8 and to neutralize add 8 Cl- ions using the command below.
+
+```
+genion -s ions.tpr -o complex_box_wSPCE_ions.gro  -p topol.top -pname NA -nname CL -nn 8
+```
 
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
