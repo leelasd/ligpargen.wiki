@@ -93,23 +93,14 @@ In this case, net charge of system is +8 and to neutralize add 8 Cl- ions using 
 genion -s ions.tpr -o complex_box_wSPCE_ions.gro  -p topol.top -pname NA -nname CL -nn 8
 ```
 
-3. Upload this file to Server and get the BNZ.gro and BNZ.top files
-This is topology and position files.
+Minimize the energy using [em.mdp](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/em_real.mdp) gromacs command file. 
 
-4. Follow the instructions from Bevan lab Lysozyme tutorial for Gromacs
-Step1# module load Apps/Gromacs/4.6.5
-Step2# pdb2gmx -f protein_clean.pdb -o protein_processed.gro -water spce
-Step3# Combine BNZ.gro and protein_processed.gro to form complex.gro
-python combineGro_prot_lig.py protein_processed.gro BNZ.gro > complex.gro
-Step4# Add BNZ.itp at the top and "BNZ 1" at the bottom
-Step3# editconf -f complex.gro -o complex_box.gro -c -d 1.0 -bt cubic
-This puts protein at the center, 1nm from the edge of the box
-Step4# genbox -cp complex_box.gro -cs spc216.gro -o complex_box_wSPCE.gro -p topol.top
-This command solvates it with SPCE_water
-Step5# grompp -f MDP/ions.mdp -c complex_box_wSPCE.gro -p topol.top -o ions.tpr
-Get the net charge of system to neutralize it in next step
-Step6# genion -s ions.tpr -o complex_box_wSPCE_ions.gro  -p topol.top -pname NA -nname CL -nn 8
-Step7# grompp -f MDP/em_real.mdp -c complex_box_wSPCE_ions.gro -p topol.top -o em.tpr
+```
+grompp -f MDP/em_real.mdp -c complex_box_wSPCE_ions.gro -p topol.top -o em.tpr
+```
+
+Before doing NVT simulations one needs to add position constraints to ligand so that it wont drift away from protein during equilibration, as the systme is heating up. 
+
 Step8# mdrun -v -deffnm em
 Step9# genrestr -f jz4.gro -o posre_jz4.itp -fc 1000 1000 1000
 This generates position restrainsts to ligand
