@@ -1,1 +1,71 @@
-Welcome to the ligpargen wiki!
+## Preparing Protein-Ligand System
+
+### 1.1 Obtaining Protein 
+
+Choose the protein of choice with ligand in it. In this example [4W52.pdb](http://www.rcsb.org/pdb/explore.do?structureId=4W52) is used. It is a structure of T4 Lysozyme L99A with Benzene Bound.
+
+Since this structure has only one chain, nothing has been done. If there are more than one chain, keep only chain A/B to do MD simulations or FEP simulations further. 
+
+### 1.2 Cleaning & Preparing Protein for MD simulations
+
+Code below uses dockprep functionality of Chimera to clean the protein and to add missing residues using Dunbrack Library. Hydrogens are not added to the protein as it was done automatically by pdb2gmx and to avoid any issues with differences in atom names. Hydrogens are added to Ligand as we have forcefield parameters explicitly defined for ligand atom names.
+
+```python 
+## PDB_FILE SHOULD THE COMPLETE PATH OF THE FILE
+## REPLACE BNZ with LIGAND resname 
+## USAGE: Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ" 
+import chimera
+from DockPrep import prep
+import Midas
+import sys
+import os
+PDB_file = sys.argv[1] 
+lig_name = sys.argv[2]
+os.system('grep ATOM %s > %s_clean.pdb'%(PDB_file,PDB_file[:-4]))
+os.system('grep %s  %s > %s.pdb'%(lig_name,PDB_file,lig_name))
+protein=chimera.openModels.open('%s_clean.pdb'%PDB_file[:-4])
+ligand=chimera.openModels.open('%s.pdb'%lig_name)
+prep(protein,addHFunc=None,addCharges=False)
+prep(ligand)
+Midas.write(protein,None,"protein_clean.pdb")
+Midas.write(ligand,None,"ligand_wH.pdb")
+```
+
+Run this code by using Chimera. Make sure you have Chimera installed and can be called from Command Prompt.
+
+```
+Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ"
+```
+
+This produces **protein_clean.pdb** and **ligand_wH.pdb** that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
+
+3. Upload this file to Server and get the BNZ.gro and BNZ.top files
+This is topology and position files.
+
+4. Follow the instructions from Bevan lab Lysozyme tutorial for Gromacs
+Step1# module load Apps/Gromacs/4.6.5
+Step2# pdb2gmx -f protein_clean.pdb -o protein_processed.gro -water spce
+Step3# Combine BNZ.gro and protein_processed.gro to form complex.gro
+python combineGro_prot_lig.py protein_processed.gro BNZ.gro > complex.gro
+Step4# Add BNZ.itp at the top and "BNZ 1" at the bottom
+Step3# editconf -f complex.gro -o complex_box.gro -c -d 1.0 -bt cubic
+This puts protein at the center, 1nm from the edge of the box
+Step4# genbox -cp complex_box.gro -cs spc216.gro -o complex_box_wSPCE.gro -p topol.top
+This command solvates it with SPCE_water
+Step5# grompp -f MDP/ions.mdp -c complex_box_wSPCE.gro -p topol.top -o ions.tpr
+Get the net charge of system to neutralize it in next step
+Step6# genion -s ions.tpr -o complex_box_wSPCE_ions.gro  -p topol.top -pname NA -nname CL -nn 8
+Step7# grompp -f MDP/em_real.mdp -c complex_box_wSPCE_ions.gro -p topol.top -o em.tpr
+Step8# mdrun -v -deffnm em
+Step9# genrestr -f jz4.gro -o posre_jz4.itp -fc 1000 1000 1000
+This generates position restrainsts to ligand
+Step10# Add position restraints to topol.top file right after posre.itp line
+Step11# make_ndx -f em.gro -o index.ndx
+Merge Protein and BNZ groups for NVT equilibration phase
+Step12# grompp -f nvt.mdp -c em.gro -p topol.top -n index.ndx -o nvt.tpr
+Step13# mdrun -deffnm nvt
+Step14# grompp -f npt.mdp -c nvt.gro -p topol.top -n index.ndx -o npt.tpr
+Step15# mdrun -deffnm npt
+Step16# grompp -f md.mdp -c npt.gro -p topol.top -n index.ndx -o md.tpr
+Step17# mdrun -deffnm md
+
