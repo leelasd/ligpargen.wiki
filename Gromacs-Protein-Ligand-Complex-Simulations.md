@@ -47,7 +47,7 @@ Upload the ligand_wH.pdb to [**LigParGen**](http://traken.chem.yale.edu/ligparge
 
 ## 2. Setting up Gromacs simulations
 
-### 2.1 Combining Protein-Ligand systems
+### 2.1 Combining Protein-Ligand coordinates
 
 In order to simulate the protein-ligand complex, one needs to combine both coordinates and topology. 
 
@@ -63,9 +63,23 @@ Once you have both  **protein_processed.gro** and **BNZ.gro** combine them using
 python combineGro_prot_lig.py protein_processed.gro BNZ.gro > complex.gro
 ```
 
-### Combining Topology
+### 2.2 Combining Protein-Ligand Topologies
 
 First modifications is to add `#include "BNZ.itp"` to topol.top at the top right after the line `#include "oplsaa.ff/forcefield.itp"` and second you need to add the number of BNZ reisdues by adding `BNZ    1` after the line saying `Protein_chain_A     1`
+
+### 2.3 Setup MD simulations
+
+Use the command below to center the complex and place it atleast one angstrom from the center of water box.
+
+```
+editconf -f complex.gro -o complex_box.gro -c -d 1.0 -bt cubic
+```
+
+Fill the cubic box with SPC/E water using the following command
+
+```
+genbox -cp complex_box.gro -cs spc216.gro -o complex_box_wSPCE.gro -p topol.top
+```
 
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
