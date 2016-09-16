@@ -93,6 +93,8 @@ In this case, net charge of system is +8 and to neutralize add 8 Cl- ions using 
 genion -s ions.tpr -o complex_box_wSPCE_ions.gro  -p topol.top -pname NA -nname CL -nn 8
 ```
 
+## Minimization
+
 Minimize the energy using [em.mdp](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/em_real.mdp) gromacs command file. 
 
 ```
@@ -107,6 +109,12 @@ genrestr -f BNZ.gro -o posre_BNZ.itp -fc 1000 1000 1000
 ```
 Once posre_BNZ.itp is generated add `#include "posre_BNZ.itp"` just above the line `#include "oplsaa.ff/ions.itp"` 
 
+To make sure that temperature is calculated by looking at both protein ligand system together you need to combine them together using following command `make_ndx -f em.gro -o index.ndx`
+ 
+### NVT equilibration with Position restraints
+
+First NVT quilibration at 300K is done and 
+### NPT equilibration with Position restraints
 
 This generates position restrainsts to ligand
 Step10# Add position restraints to topol.top file right after posre.itp line
