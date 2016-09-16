@@ -39,7 +39,7 @@ Run this code by using Chimera. Make sure you have Chimera installed and can be 
 Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ"
 ```
 
-This produces **protein_clean.pdb** and ![**ligand_wH.pdb**](https://gist.github.com/leelasd/2ba1b2a055884d17bdb95b1b179ec1fe) that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
+This produces **protein_clean.pdb** and ![ligand_wH.pdb](https://gist.github.com/leelasd/2ba1b2a055884d17bdb95b1b179ec1fe) that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
 
 ### 1.2 Preparing Ligand for MD simulations
 
