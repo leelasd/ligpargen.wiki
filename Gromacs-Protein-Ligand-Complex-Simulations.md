@@ -63,6 +63,10 @@ Once you have both  **protein_processed.gro** and **BNZ.gro** combine them using
 python combineGro_prot_lig.py protein_processed.gro BNZ.gro > complex.gro
 ```
 
+### Combining Topology
+
+You need to add `#include "BNZ.itp"` to topol.top at the top right after the line `#include "oplsaa.ff/forcefield.itp"`
+
 3. Upload this file to Server and get the BNZ.gro and BNZ.top files
 This is topology and position files.
 
