@@ -115,9 +115,9 @@ To make sure that temperature is calculated by looking at both protein ligand sy
  
 ### Equilibration and Production Run
 
-1. NVT Equilibration with Position restraints
-2. NPT Equilibration with Position restraints
-3. NPT Production run with no position restraints
+1. [NVT Equilibration with Position restraints](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/nvt.mdp)
+2. [NPT Equilibration with Position restraints](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/npt.mdp)
+3. [NPT Production run with no position restraints](https://github.com/leelasd/ligpargen/blob/master/GMX_LP_MDPS/md.mdp)
  
 Run the equilibration and production runs using using the LSF script as shown below.
 
@@ -140,11 +140,3 @@ grompp -f md.mdp -c npt.gro -p topol.top -n index.ndx -o md.tpr
 mpirun.lsf mdrun -deffnm md
 ```
  
-First NVT quilibration at 300K is done and 
-### NPT equilibration with Position restraints
-
-This generates position restrainsts to ligand
-Step10# Add position restraints to topol.top file right after posre.itp line
-Step11# make_ndx -f em.gro -o index.ndx
-Merge Protein and BNZ groups for NVT equilibration phase
-
