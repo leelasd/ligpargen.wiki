@@ -63,5 +63,32 @@ combine the PDB coordinates of apo-protein and ligand by `cat protein_clean.pdb 
 6. Click `Load input files`
 7. Click `Guess and Split Chains` it will ask you for location of complex.pdb again, so add the location 
 8. Click `Create Chains` 
+9. Solvate the protein using `Extension -> Modeling -> Add Solvation box` and use PSF and PDB files generated from AutoPSF generator. 
+10. Neutralize the system using `Extension -> Modeling -> Add Ions`
 
-Now you have `complex_autopsf.psf` and  `complex_autopsf.pdb` files that will be used for performing MD simulations
+If you choose to do it using command line VMD. Use the code below 
+
+```
+package require psfgen	 
+topology top_opls_aam.inp
+topology BNZ.rtf 
+
+pdbalias HIS HSD
+pdbalias atom SER HG HG1
+pdbalias residue HIS HSE	 
+pdbalias atom ILE CD1 CD
+
+segment A {pdb complex.pdb}	 
+coordpdb complex.pdb A	 
+guesscoord	 
+writepdb complex_autopsf.pdb	 
+writepsf complex_autopsf.psf 
+
+package require solvate	 
+solvate complex_autopsf.psf complex_autopsf.pdb -t 5 -o complex_wb 
+package require autoionize
+autoionize -psf complex_wb.psf -pdb complex_wb.pdb -neutralize -o ionized
+exit
+```
+
+Run it using `$VMD -dispdev text -e UNK.pgn ` and it will generate `ionized.psf` and  `ionized.pdb` files that will be used for performing MD simulations. 
