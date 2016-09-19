@@ -1,0 +1,51 @@
+## 1. Preparing Protein-Ligand System
+
+### 1.1 Obtaining Protein 
+
+Choose the protein of choice with ligand in it. In this example [4W52.pdb](http://www.rcsb.org/pdb/explore.do?structureId=4W52) is used. It is a structure of T4 Lysozyme L99A with Benzene Bound.
+Since this structure has only one chain, nothing has been done. If there are more than one chain, keep only chain A/B to do MD simulations or FEP simulations further. 
+
+![T4 Lysozyme L99A with Benzene](4W52_image.png)
+
+
+### 1.2 Cleaning & Preparing Protein for MD simulations
+
+Code below uses dockprep functionality of Chimera to clean the protein and to add missing residues using Dunbrack Library. Hydrogens are not added to the protein as it was done automatically by pdb2gmx and to avoid any issues with differences in atom names. Hydrogens are added to Ligand as we have forcefield parameters explicitly defined for ligand atom names.
+
+```python 
+## PDB_FILE SHOULD THE COMPLETE PATH OF THE FILE
+## REPLACE BNZ with LIGAND resname 
+## USAGE: Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ" 
+import chimera
+from DockPrep import prep
+import Midas
+import sys
+import os
+PDB_file = sys.argv[1] 
+lig_name = sys.argv[2]
+os.system('grep ATOM %s > %s_clean.pdb'%(PDB_file,PDB_file[:-4]))
+os.system('grep %s  %s > %s.pdb'%(lig_name,PDB_file,lig_name))
+protein=chimera.openModels.open('%s_clean.pdb'%PDB_file[:-4])
+ligand=chimera.openModels.open('%s.pdb'%lig_name)
+prep(protein,addHFunc=None,addCharges=False)
+prep(ligand)
+Midas.write(protein,None,"protein_clean.pdb")
+Midas.write(ligand,None,"ligand_wH.pdb")
+```
+
+Run this code by using Chimera. Make sure you have Chimera installed and can be called from Command Prompt.
+
+```
+Chimera --nogui --script "prep_prot_lig.py 4w52.pdb BNZ"
+```
+
+This produces [**protein_clean.pdb**](https://gist.github.com/leelasd/456214ed3b2838eae4066a3865a6f11e) and [**ligand_wH.pdb**](https://gist.github.com/leelasd/2ba1b2a055884d17bdb95b1b179ec1fe) that will be used further. Make sure that right number of hydrogens are added and the charge on ligand matches the expected value. 
+
+### 1.3 Preparing Ligand for MD simulations
+
+Upload the ligand_wH.pdb to [**LigParGen**](http://traken.chem.yale.edu/ligpargen/) server and for protein-ligand simulation, before uploading make sure that ligand residue name is changed to 1. This is because BOSS, the core of LigParGen server only works for only a certain number of residues. Download the files for Gromacs, i.e [**BNZ.gro**](https://gist.github.com/leelasd/d7d9e982b446a865a496e77aed958cb5) (coordinate file)and [**BNZ.itp**](https://gist.github.com/leelasd/a33809378d2a869520e60cca624f5985) (topology) files. 
+
+## 2. Setting up NAMD simulations
+
+### 2.1 Combining Protein-Ligand coordinates
+
