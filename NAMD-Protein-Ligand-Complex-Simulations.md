@@ -56,7 +56,7 @@ combine the PDB coordinates of apo-protein and ligand by `cat protein_clean.pdb 
 1. Load `complex.pdb`
 2. Open `Extension -> Modeling -> Automatic PSF generator` 
 3. Remove default Topology file.
-4. Download  topology file for [OPLS-AA/M from Jorgensen group](http://traken.chem.yale.edu/oplsaam.html) and add the path to topology files.
+4. Download  topology file for [OPLS-AA/M from Jorgensen group](http://traken.chem.yale.edu/doc/top_opls_aam.inp) and add the path to topology files.
 5. Add the path of `BNZ.rtf` file too. 
 6. Click `Load input files`
 7. Click `Guess and Split Chains` it will ask you for location of complex.pdb again, so add the location 
