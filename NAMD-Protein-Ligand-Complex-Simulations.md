@@ -45,7 +45,21 @@ This produces [**protein_clean.pdb**](https://gist.github.com/leelasd/456214ed3b
 
 Upload the ligand_wH.pdb to [**LigParGen**](http://traken.chem.yale.edu/ligpargen/) server and for protein-ligand simulation, before uploading make sure that ligand residue name is changed to 1. This is because BOSS, the core of LigParGen server only works for only a certain number of residues. Download the files for CHARMM/NAMD, i.e [**BNZ.prm**](https://gist.github.com/leelasd/d7d9e982b446a865a496e77aed958cb5) (parameter file)and [**BNZ.rtp**](https://gist.github.com/leelasd/a33809378d2a869520e60cca624f5985) (connectivity) files. 
 
-## 2. Setting up NAMD simulations
+## 2. NAMD simulations
 
 ### 2.1 Combining Protein-Ligand coordinates
 
+combine the PDB coordinates of apo-protein and ligand by `cat protein_clean.pdb BNZ.pdb > complex.pdb` and remove the connectivity information and TER. Change the residue number of Benzene ligand for continuity. 
+
+### 2.2 Setting up system with VMD 
+
+1. Load `complex.pdb`
+2. Open `Extension -> Modeling -> Automatic PSF generator` 
+3. Remove default Topology file.
+4. Download  topology file for [OPLS-AA/M from Jorgensen group](http://traken.chem.yale.edu/oplsaam.html) and add the path to topology files.
+5. Add the path of `BNZ.rtf` file too. 
+6. Click `Load input files`
+7. Click `Guess and Split Chains` it will ask you for location of complex.pdb again, so add the location 
+8. Click `Create Chains` 
+
+Now you have `complex_autopsf.psf` and  `complex_autopsf.pdb` files that will be used for performing MD simulations
