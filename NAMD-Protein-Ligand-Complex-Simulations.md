@@ -88,6 +88,9 @@ package require solvate
 solvate complex_autopsf.psf complex_autopsf.pdb -t 5 -o complex_wb 
 package require autoionize
 autoionize -psf complex_wb.psf -pdb complex_wb.pdb -neutralize -o ionized
+set ubq [atomselect top all]
+measure minmax $ubq   ## USE THE DIFFERENCE BETWEEN MIN AND MAX FOR CELL BASIS VECTOR DIMENSION
+measure center $ubq   ## USE THE CENTER FOR CELLBASIS ORIGIN
 exit
 ```
 
