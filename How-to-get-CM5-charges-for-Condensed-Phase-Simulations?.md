@@ -46,7 +46,7 @@ https://github.com/leelasd/ligpargen/blob/master/Orca2CM5charges.py
 This creates a CSV file called CM5_charges.csv which contains XYZ coordinates, CM5 charges from QM calculation, CM5 charges averaged according to the different atom types (with and without scale factor of 1.20 to account for solvent polarization).  
 you can use these charges to do MD/MC simulations in combination with OPLS-AA force fields from LigParGen server.
 
-###   Please cite following references: 
+###   Please cite following references if you use the code 
 
 1. LigParGen web server: an automatic OPLS-AA parameter generator for organic ligands  
    Leela S. Dodda  Israel Cabeza de Vaca  Julian Tirado-Rives William L. Jorgensen 
