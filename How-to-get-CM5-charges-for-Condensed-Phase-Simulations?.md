@@ -16,7 +16,9 @@ In brief, here are some take-home messages
 
 ## But how to get these CM5 charges if you don't have a Gaussian license?
 
-**Answer is ORCA** to know more about ORCA and its capabilities check out this ![website by  ORCA authors](https://sites.google.com/site/orcainputlibrary/orbital-and-density-analysis) 
+**Answer is ORCA** to know more about ORCA and its capabilities check out this website by  ORCA authors 
+
+https://sites.google.com/site/orcainputlibrary/orbital-and-density-analysis
 
 ### Step 1: QM calculation with ORCA
 For any molecule of your choice run the orca calculation with the following input file, with xyz coordinates of the molecule saved in a file called inp_orca.xyz
@@ -34,7 +36,10 @@ run this input file using the following command
 
 ## Step 2: Get CM5 charges from ORCA log file. 
 
-Next step is to convert these Hirshfeld charges to CM5 charges. To do this I have written a ![python script](https://github.com/leelasd/ligpargen/blob/master/Orca2CM5charges.py) that takes the orca log file as input and prints CM5 charges.  
+Next step is to convert these Hirshfeld charges to CM5 charges. To do this I have written a python script 
+https://github.com/leelasd/ligpargen/blob/master/Orca2CM5charges.py
+
+ that takes the orca log file as input and prints CM5 charges.  
 
 `python Orca2CM5charges.py -o qm_orca.log`
 
